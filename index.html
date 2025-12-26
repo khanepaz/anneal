@@ -6,47 +6,58 @@
   <title>پیش‌بینی خواص مکانیکی آنیلینگ فولاد</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Vazir', Tahoma, sans-serif; background: linear-gradient(135deg, #1e3c72, #2a5298); }
+    body { font-family: 'Vazir', Tahoma, sans-serif; background: linear-gradient(135deg, #1e3c72, #2a5298); min-height: 100vh; }
     input, select { direction: ltr; text-align: center; }
-    .result-box { transition: all 0.4s ease; }
+    .result-box { transition: all 0.5s ease; opacity: 0; transform: scale(0.9); }
+    .result-box.show { opacity: 1; transform: scale(1); }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Vazir&display=swap" rel="stylesheet">
 </head>
-<body class="min-h-screen text-white">
-  <div class="container mx-auto p-6 max-w-4xl">
-    <h1 class="text-4xl font-bold text-center mb-8 text-yellow-300 drop-shadow-lg">
+<body class="text-white">
+  <div class="container mx-auto p-6 max-w-5xl">
+    <h1 class="text-4xl md:text-5xl font-bold text-center my-10 text-yellow-300 drop-shadow-lg">
       پیش‌بینی خواص مکانیکی پس از آنیلینگ
     </h1>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-      <div class="bg-white/10 backdrop-blur rounded-xl p-5 shadow-2xl">
-        <label class="block text-sm font-bold mb-2">Total Reduction</label>
-        <input type="number" step="0.0001" id="total_reduction" value="0.6875" class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-gray-300 focus:outline-none focus:ring-4 focus:ring-yellow-400">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+      <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 shadow-2xl">
+        <label class="block text-lg font-bold mb-3">Total Reduction</label>
+        <input type="number" step="0.0001" id="total_reduction" value="0.6875" class="w-full px-5 py-4 rounded-lg bg-white/20 text-white text-lg focus:outline-none focus:ring-4 focus:ring-yellow-400">
       </div>
 
-      <div class="bg-white/10 backdrop-blur rounded-xl p-5 shadow-2xl">
-        <label class="block text-sm font-bold mb-2">Hot Roll Thickness (mm)</label>
-        <input type="number" step="0.1" id="hot_roll_thickness" value="4" class="w-full px-4 py-3 rounded-lg bg-white/20 text-white focus:outline-none focus:ring-4 focus:ring-yellow-400">
+      <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 shadow-2xl">
+        <label class="block text-lg font-bold mb-3">Hot Roll Thickness (mm)</label>
+        <input type="number" step="0.1" id="hot_roll_thickness" value="4" class="w-full px-5 py-4 rounded-lg bg-white/20 text-white text-lg focus:outline-none focus:ring-4 focus:ring-yellow-400">
       </div>
 
-      <div class="bg-white/10 backdrop-blur rounded-xl p-5 shadow-2xl">
-        <label class="block text-sm font-bold mb-2">Soaking Temp (°C)</label>
-        <input type="number" id="soaking_temp" value="730" class="w-full px-4 py-3 rounded-lg bg-white/20 text-white focus:outline-none focus:ring-4 focus:ring-yellow-400">
+      <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 shadow-2xl">
+        <label class="block text-lg font-bold mb-3">Soaking Temp (°C)</label>
+        <input type="number" id="soaking_temp" value="730" class="w-full px-5 py-4 rounded-lg bg-white/20 text-white text-lg focus:outline-none focus:ring-4 focus:ring-yellow-400">
       </div>
 
-      <div class="bg-white/10 backdrop-blur rounded-xl p-5 shadow-2xl">
-        <label class="block text-sm font-bold mb-2">Soaking Time (h)</label>
-        <input type="number" step="0.1" id="soaking_time" value="6.5" class="w-full px-4 py-3 rounded-lg bg-white/20 text-white focus:outline-none focus:ring-4 focus:ring-yellow-400">
+      <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 shadow-2xl">
+        <label class="block text-lg font-bold mb-3">Soaking Time (h)</label>
+        <input type="number" step="0.1" id="soaking_time" value="6.5" class="w-full px-5 py-4 rounded-lg bg-white/20 text-white text-lg focus:outline-none focus:ring-4 focus:ring-yellow-400">
       </div>
 
-      <div class="bg-white/10 backdrop-blur rounded-xl p-5 shadow-2xl">
-        <label class="block text-sm font-bold mb-2">Heating Up Rate (°C/h)</label>
-        <input type="number" id="heating_up_rate" value="51" class="w-full px-4 py-3 rounded-lg bg-white/20 text-white focus:outline-none focus:ring-4 focus:ring-yellow-400">
+      <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 shadow-2xl">
+        <label class="block text-lg font-bold mb-3">Heating Up Rate (°C/h)</label>
+        <input type="number" id="heating_up_rate" value="51" class="w-full px-5 py-4 rounded-lg bg-white/20 text-white text-lg focus:outline-none focus:ring-4 focus:ring-yellow-400">
       </div>
 
-      <div class="bg-white/10 backdrop-blur rounded-xl p-5 shadow-2xl">
-        <label class="block text-sm font-bold mb-2">Mark (برند)</label>
-        <select id="mark" class="w-full px-4 py-3 rounded-lg bg-white/20 text-white focus:outline-none focus:ring-4 focus:ring-yellow-400">
+      <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 shadow-2xl">
+        <label class="block text-lg font-bold mb-3">Weight (ton)</label>
+        <input type="number" step="0.1" id="weight" value="18.7" class="w-full px-5 py-4 rounded-lg bg-white/20 text-white text-lg focus:outline-none focus:ring-4 focus:ring-yellow-400">
+      </div>
+
+      <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 shadow-2xl">
+        <label class="block text-lg font-bold mb-3">Cooling with HB Duration (h)</label>
+        <input type="number" step="0.1" id="cooling_with_hb_duration" value="3.5" class="w-full px-5 py-4 rounded-lg bg-white/20 text-white text-lg focus:outline-none focus:ring-4 focus:ring-yellow-400">
+      </div>
+
+      <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 shadow-2xl">
+        <label class="block text-lg font-bold mb-3">Mark (برند)</label>
+        <select id="mark" class="w-full px-5 py-4 rounded-lg bg-white/20 text-white text-lg focus:outline-none focus:ring-4 focus:ring-yellow-400">
           <option value="MOB" selected>MOB</option>
           <option value="SEV">SEV</option>
           <option value="ANSTEEL">ANSTEEL</option>
@@ -54,45 +65,35 @@
           <option value="ZONGHENG">ZONGHENG</option>
         </select>
       </div>
-
-      <div class="bg-white/10 backdrop-blur rounded-xl p-5 shadow-2xl">
-        <label class="block text-sm font-bold mb-2">Weight (ton)</label>
-        <input type="number" step="0.1" id="weight" value="18.7" class="w-full px-4 py-3 rounded-lg bg-white/20 text-white focus:outline-none focus:ring-4 focus:ring-yellow-400">
-      </div>
-
-      <div class="bg-white/10 backdrop-blur rounded-xl p-5 shadow-2xl">
-        <label class="block text-sm font-bold mb-2">Cooling with HB Duration (h)</label>
-        <input type="number" step="0.1" id="cooling_with_hb_duration" value="3.5" class="w-full px-4 py-3 rounded-lg bg-white/20 text-white focus:outline-none focus:ring-4 focus:ring-yellow-400">
-      </div>
     </div>
 
-    <div class="text-center mb-10">
-      <button onclick="predict()" class="px-10 py-5 bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold text-xl rounded-full shadow-2xl hover:scale-105 transform transition duration-300">
+    <div class="text-center mb-12">
+      <button onclick="predict()" class="px-12 py-6 bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold text-2xl rounded-full shadow-2xl hover:scale-110 transform transition duration-300">
         پیش‌بینی خواص مکانیکی
       </button>
     </div>
 
-    <div id="result" class="hidden grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="result-box bg-gradient-to-br from-green-600 to-green-800 rounded-2xl p-8 shadow-2xl text-center">
-        <h3 class="text-2xl font-bold mb-3">YS (MPa)</h3>
-        <p id="ys" class="text-5xl font-extrabold">-</p>
+    <div id="result" class="grid grid-cols-1 md:grid-cols-3 gap-8 hidden">
+      <div class="result-box bg-gradient-to-br from-green-600 to-green-800 rounded-3xl p-10 shadow-2xl text-center">
+        <h3 class="text-3xl font-bold mb-4">YS (MPa)</h3>
+        <p id="ys" class="text-6xl font-extrabold">-</p>
       </div>
-      <div class="result-box bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 shadow-2xl text-center">
-        <h3 class="text-2xl font-bold mb-3">UTS (MPa)</h3>
-        <p id="uts" class="text-5xl font-extrabold">-</p>
+      <div class="result-box bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-10 shadow-2xl text-center">
+        <h3 class="text-3xl font-bold mb-4">UTS (MPa)</h3>
+        <p id="uts" class="text-6xl font-extrabold">-</p>
       </div>
-      <div class="result-box bg-gradient-to-br from-purple-600 to-purple-800 rounded-2xl p-8 shadow-2xl text-center">
-        <h3 class="text-2xl font-bold mb-3">EL (%)</h3>
-        <p id="el" class="text-5xl font-extrabold">-</p>
+      <div class="result-box bg-gradient-to-br from-purple-600 to-purple-800 rounded-3xl p-10 shadow-2xl text-center">
+        <h3 class="text-3xl font-bold mb-4">EL (%)</h3>
+        <p id="el" class="text-6xl font-extrabold">-</p>
       </div>
     </div>
 
-    <div id="status" class="text-center text-yellow-300 mt-6 text-lg"></div>
+    <div id="status" class="text-center text-yellow-300 mt-8 text-xl font-semibold"></div>
   </div>
 
   <script>
-    // <<<--- اینجا لینک API خودت رو بذار --->>>
-    const API_URL = 'https://anneal-predictor.onrender.com/predict';  // تغییر بده!
+    // <<<--- لینک API خودت رو اینجا بگذار --->
+    const API_URL = 'https://anneal-predictor.onrender.com/predict';
 
     async function predict() {
       const status = document.getElementById('status');
@@ -122,19 +123,27 @@
           body: JSON.stringify(data)
         });
 
-        if (!response.ok) throw new Error('خطا در ارتباط با سرور');
+        if (!response.ok) {
+          throw new Error(`خطای سرور: ${response.status}`);
+        }
 
         const result = await response.json();
-        const pred = result.predicted;
+
+        // <<<--- درست کردن ساختار جدید جواب API --->
+        const pred = result.predicted_properties;
 
         document.getElementById('ys').textContent = pred.YS;
         document.getElementById('uts').textContent = pred.UTS;
         document.getElementById('el').textContent = pred.EL + '%';
 
         document.getElementById('result').classList.remove('hidden');
+        const boxes = document.querySelectorAll('.result-box');
+        boxes.forEach(box => box.classList.add('show'));
+
         status.textContent = 'پیش‌بینی با موفقیت انجام شد!';
       } catch (err) {
-        status.textContent = 'خطا: ' + err.message + ' — مطمئن شو لینک API درست باشه';
+        status.textContent = 'خطا: ' + err.message + ' — لینک API یا اتصال را چک کنید';
+        console.error(err);
       }
     }
   </script>
